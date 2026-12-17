@@ -33,6 +33,21 @@ clients = set()
 loop = None
 last_fire = {"event": None, "t": 0.0}
 
+# Windows 的 BLE 栈会把同一帧广播重复投递（同一 raw / 同一 counter，间隔约 1s）。
+# 按「原始帧」去重，TTL 5s，避免一次按键触发两遍。
+from collections import OrderedDict
+seen_raw = OrderedDict()      # raw_hex -> 首次收到的时间
+RAW_TTL = 5.0
+
+
+def is_duplicate_frame(raw_hex: str, now: float) -> bool:
+    while seen_raw and now - next(iter(seen_raw.values())) > RAW_TTL:
+        seen_raw.popitem(last=False)
+    if raw_hex in seen_raw:
+        return True
+    seen_raw[raw_hex] = now
+    return False
+
 
 def decrypt(payload: bytes):
     if len(payload) < 6:
@@ -90,6 +105,9 @@ def on_adv(dev, adv):
         return
     sd = (adv.service_data or {}).get(UUID_FE95)
     if not sd:
+        return
+    raw_hex = bytes(sd).hex()
+    if is_duplicate_frame(raw_hex, time.time()):
         return
     try:
         objs = decrypt(bytes(sd))
