@@ -120,6 +120,8 @@ async def live():
     def cb(dev, adv):
         if dev.address.lower() != MAC:
             return
+        if adv.rssi <= -120:      # Windows 离网通知（会重放最后一帧，rssi=-127），丢弃
+            return
         sd = (adv.service_data or {}).get(UUID_FE95)
         if not sd:
             return
