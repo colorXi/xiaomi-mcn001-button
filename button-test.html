@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XMWXKG01LM · 按钮测试台</title>
+<style>
+  :root{
+    --bg:#0b0d12; --panel:#141821; --panel2:#1b212d; --line:#26303f;
+    --txt:#e8edf5; --dim:#7d8899;
+    --single:#3ddc97; --double:#4aa8ff; --long:#ffb347; --bad:#ff5d5d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;}
+  body{padding:20px;max-width:1100px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  h1{font-size:22px;margin:0;letter-spacing:.02em}
+  h1 small{color:var(--dim);font-weight:500;font-size:13px;margin-left:8px}
+  .right{display:flex;gap:10px;align-items:center}
+  .pill{padding:6px 12px;border-radius:999px;font-size:13px;border:1px solid var(--line);background:var(--panel)}
+  .pill.on{color:#0b0d12;background:var(--single);border-color:transparent;font-weight:700}
+  .pill.off{color:var(--bad);border-color:#5a2b2b}
+  button{font:inherit;cursor:pointer;color:var(--txt);background:var(--panel2);
+    border:1px solid var(--line);border-radius:8px;padding:7px 13px;transition:.15s}
+  button:hover{border-color:#3a4a63;background:#222b3a}
+  button:active{transform:translateY(1px)}
+
+  .status{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .card .k{font-size:12px;color:var(--dim);letter-spacing:.03em}
+  .card .v{font-size:20px;font-weight:700;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .v.small{font-size:15px}
+
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+  .tile{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:18px;text-align:center;overflow:hidden;transition:.15s}
+  .tile .code{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--dim)}
+  .tile .name{font-size:26px;font-weight:800;margin:6px 0 2px}
+  .tile .cnt{font-size:44px;font-weight:900;line-height:1.1}
+  .tile .ago{font-size:12px;color:var(--dim);margin-top:2px;min-height:16px}
+  .tile[data-ev="single"]{--c:var(--single)}
+  .tile[data-ev="double"]{--c:var(--double)}
+  .tile[data-ev="long"]{--c:var(--long)}
+  .tile .name,.tile .cnt{color:var(--c)}
+
+  .tile.hit{animation:flash .55s ease-out}
+  @keyframes flash{
+    0%{background:var(--c);color:#0b0d12;transform:scale(1.04);box-shadow:0 0 40px var(--c)}
+    100%{background:var(--panel);transform:scale(1);box-shadow:none}
+  }
+  .tile.hit .name,.tile.hit .cnt,.tile.hit .code{color:#0b0d12 !important}
+
+  .sim{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);
+    border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:var(--dim)}
+  .sim b{color:var(--txt);font-weight:600}
+
+  .logbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .loghead{padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--dim)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:7px 14px;text-align:left;border-bottom:1px solid #1d2532}
+  th{font-weight:600;color:var(--dim);font-size:12px;letter-spacing:.04em}
+  tbody tr:first-child td{background:rgba(255,255,255,.035)}
+  td.ev{font-weight:700}
+  td.ev.single{color:var(--single)} td.ev.double{color:var(--double)} td.ev.long{color:var(--long)}
+  td.mono,th.mono{font-family:ui-monospace,Consolas,monospace;color:var(--dim);font-size:13px}
+  .empty{padding:18px 14px;color:var(--dim);font-size:13px}
+  @media(max-width:720px){
+    .status{grid-template-columns:repeat(2,1fr)}
+    .tiles{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>XMWXKG01LM · 按钮测试台 <small>MiBeacon v5 · lumi.remote.mcn001</small></h1>
+  <div class="right">
+    <span class="pill off" id="wsPill">WebSocket 未连接</span>
+    <button id="muteBtn" type="button">音效：开</button>
+  </div>
+</header>
+
+<section class="status">
+  <div class="card"><div class="k">桥接状态（ws://127.0.0.1:8765）</div><div class="v small" id="connV">未连接</div></div>
+  <div class="card"><div class="k">模式 · 0x4c14</div><div class="v" id="modeV">—</div></div>
+  <div class="card"><div class="k">电量 · 0x4803</div><div class="v" id="battV">—</div></div>
+  <div class="card"><div class="k">最近事件</div><div class="v" id="lastV">—</div></div>
+</section>
+
+<section class="tiles">
+  <div class="tile" data-ev="single" id="tile-single">
+    <div class="code">0x4e0c</div><div class="name">单击</div>
+    <div class="cnt" id="cnt-single">0</div><div class="ago" id="ago-single">—</div>
+  </div>
+  <div class="tile" data-ev="double" id="tile-double">
+    <div class="code">0x4e0d</div><div class="name">双击</div>
+    <div class="cnt" id="cnt-double">0</div><div class="ago" id="ago-double">—</div>
+  </div>
+  <div class="tile" data-ev="long" id="tile-long">
+    <div class="code">0x4e0e</div><div class="name">长按</div>
+    <div class="cnt" id="cnt-long">0</div><div class="ago" id="ago-long">—</div>
+  </div>
+</section>
+
+<section class="sim">
+  <b>本地模拟</b>（不经过蓝牙，只看页面反馈）：
+  <button type="button" data-sim="single">单击</button>
+  <button type="button" data-sim="double">双击</button>
+  <button type="button" data-sim="long">长按</button>
+  <button type="button" data-sim="mode0">模式 0</button>
+  <button type="button" data-sim="mode1">模式 1</button>
+  <button type="button" data-sim="battery">电量 88</button>
+  <button type="button" id="sendTest">向桥发 test（=单击）</button>
+</section>
+
+<section class="logbox">
+  <div class="loghead">事件日志（最新在上，最多 50 条）</div>
+  <table>
+    <thead><tr><th class="mono">时间</th><th>事件</th><th class="mono">距上次(ms)</th><th class="mono">该事件累计</th></tr></thead>
+    <tbody id="logBody"></tbody>
+  </table>
+  <div class="empty" id="emptyTip">还没有事件，按一下按钮试试。</div>
+</section>
+
+<script src="lottery-sfx.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const LABEL = { single: '单击', double: '双击', long: '长按' };
+  const counts = { single: 0, double: 0, long: 0 };
+  const lastAt = { single: 0, double: 0, long: 0 };
+  let lastAny = 0;
+
+  /* ---------- 音效（复用 lottery-sfx.js 的样本） ---------- */
+  let actx = null, bufs = {}, muted = false;
+  try { muted = localStorage.getItem('bt-test-muted') === '1'; } catch (_) {}
+  const muteBtn = $('muteBtn');
+  function syncMute() { muteBtn.textContent = muted ? '音效：关' : '音效：开'; }
+  syncMute();
+  muteBtn.addEventListener('click', () => {
+    muted = !muted;
+    try { localStorage.setItem('bt-test-muted', muted ? '1' : '0'); } catch (_) {}
+    syncMute();
+  });
+  function ensureAudio() {
+    if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) { actx = null; } }
+    if (actx && actx.state === 'suspended') actx.resume();
+    if (actx && !ensureAudio.done && window.LOTTERY_SFX) {
+      ensureAudio.done = true;
+      for (const k in window.LOTTERY_SFX) {
+        try {
+          const bin = atob(window.LOTTERY_SFX[k].split(',')[1] || '');
+          const b = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+          actx.decodeAudioData(b.buffer, (ab) => { bufs[k] = ab; }, () => {});
+        } catch (_) {}
+      }
+    }
+  }
+  ensureAudio();
+  window.addEventListener('pointerdown', ensureAudio, { passive: true });
+  window.addEventListener('keydown', ensureAudio);
+  function play(name, vol = 0.55) {
+    if (muted) return;
+    ensureAudio();
+    const b = bufs[name];
+    if (!actx || !b) return;
+    try {
+      const s = actx.createBufferSource(); s.buffer = b;
+      const g = actx.createGain(); g.gain.value = vol;
+      s.connect(g).connect(actx.destination); s.start();
+    } catch (_) {}
+  }
+
+  /* ---------- 状态渲染 ---------- */
+  function setMode(v) {
+    const el = $('modeV');
+    if (v === 0 || v === '0') { el.textContent = '多功能模式'; el.style.color = 'var(--single)'; }
+    else if (v === 1 || v === '1') { el.textContent = '极速单击模式'; el.style.color = 'var(--long)'; }
+    else { el.textContent = String(v); }
+  }
+  function setBattery(v) {
+    const el = $('battV');
+    const n = Number(v);
+    el.textContent = isNaN(n) ? String(v) : n + '%';
+    el.style.color = n <= 20 ? 'var(--bad)' : n >= 60 ? 'var(--single)' : 'var(--long)';
+  }
+  function nowStr() {
+    const d = new Date();
+    const p = (x, n = 2) => String(x).padStart(n, '0');
+    return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.${p(d.getMilliseconds(), 3)}`;
+  }
+  function addLog(ev, gap) {
+    const body = $('logBody');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="mono">${nowStr()}</td>` +
+      `<td class="ev ${ev}">${LABEL[ev]}</td>` +
+      `<td class="mono">${gap === null ? '—' : gap}</td>` +
+      `<td class="mono">${counts[ev]}</td>`;
+    body.insertBefore(tr, body.firstChild);
+    while (body.children.length > 50) body.removeChild(body.lastChild);
+    $('emptyTip').style.display = 'none';
+  }
+  function onButton(ev) {
+    if (!(ev in counts)) return;
+    const now = performance.now();
+    const gap = lastAny ? Math.round(now - lastAny) : null;
+    lastAny = now;
+    counts[ev]++;
+    lastAt[ev] = Date.now();
+    $('cnt-' + ev).textContent = counts[ev];
+    const tile = $('tile-' + ev);
+    tile.classList.remove('hit'); void tile.offsetWidth; tile.classList.add('hit');
+    $('lastV').textContent = LABEL[ev] + (gap !== null ? '  +' + gap + 'ms' : '');
+    $('lastV').style.color = ev === 'single' ? 'var(--single)' : ev === 'double' ? 'var(--double)' : 'var(--long)';
+    addLog(ev, gap);
+    play(ev === 'single' ? 'tick' : ev === 'double' ? 'spin_start' : 'reward', ev === 'long' ? 0.45 : 0.55);
+  }
+  setInterval(() => {
+    const now = Date.now();
+    for (const ev of ['single', 'double', 'long']) {
+      const t = lastAt[ev];
+      $('ago-' + ev).textContent = t ? ((now - t) / 1000).toFixed(0) + ' 秒前' : '—';
+    }
+  }, 500);
+
+  /* ---------- 消息分发 ---------- */
+  function handle(msg) {
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'button') onButton(msg.event);
+    else if (msg.type === 'mode') setMode(msg.value);
+    else if (msg.type === 'battery' || msg.type === 'low_battery') setBattery(msg.value);
+  }
+
+  /* ---------- WebSocket ---------- */
+  const WS_URL = 'ws://127.0.0.1:8765';
+  let ws = null, wsOpen = false;
+  function setConn(ok) {
+    wsOpen = ok;
+    const pill = $('wsPill'), v = $('connV');
+    pill.textContent = ok ? 'WebSocket 已连接' : 'WebSocket 未连接';
+    pill.className = 'pill ' + (ok ? 'on' : 'off');
+    v.textContent = ok ? '已连接 · 监听中' : '未连接（先运行 btn_bridge.py）';
+    v.style.color = ok ? 'var(--single)' : 'var(--bad)';
+  }
+  function connect() {
+    try { ws = new WebSocket(WS_URL); } catch (_) { setTimeout(connect, 2000); return; }
+    ws.onopen = () => setConn(true);
+    ws.onmessage = (e) => { try { handle(JSON.parse(e.data)); } catch (_) {} };
+    ws.onclose = () => { setConn(false); setTimeout(connect, 2000); };
+    ws.onerror = () => { try { ws.close(); } catch (_) {} };
+  }
+  setConn(false);
+  connect();
+
+  /* ---------- 模拟按钮 ---------- */
+  document.querySelectorAll('[data-sim]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.sim;
+      if (k === 'single' || k === 'double' || k === 'long') onButton(k);
+      else if (k === 'mode0') setMode(0);
+      else if (k === 'mode1') setMode(1);
+      else if (k === 'battery') setBattery(88);
+    });
+  });
+  $('sendTest').addEventListener('click', () => {
+    if (ws && wsOpen) ws.send('test');
+    else alert('WebSocket 未连接，先运行 btn_bridge.py');
+  });
+
+  // 键盘 1/2/3 也可模拟（方便没有按钮时测试）
+  window.addEventListener('keydown', (e) => {
+    if (e.key === '1') onButton('single');
+    else if (e.key === '2') onButton('double');
+    else if (e.key === '3') onButton('long');
+  });
+})();
+</script>
+</body>
+</html>
