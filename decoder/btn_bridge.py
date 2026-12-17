@@ -27,6 +27,7 @@ MAC = os.environ.get("MI_BUTTON_MAC", "18:c2:3c:e4:31:49").lower()
 WS_PORT = int(os.environ.get("MI_BRIDGE_PORT", "8765"))
 UUID_FE95 = "0000fe95-0000-1000-8000-00805f9b34fb"
 EVENTS = {0x4e0c: "single", 0x4e0d: "double", 0x4e0e: "long"}
+PROPS = {0x4c14: "mode", 0x4803: "battery", 0x4a01: "low_battery", 0x4e1c: "reset"}
 
 clients = set()
 loop = None
@@ -97,10 +98,21 @@ def on_adv(dev, adv):
     if not objs:
         return
     for tc, val in objs:
+        now = time.time()
+        if tc in PROPS:
+            prop = PROPS[tc]
+            if prop in ("mode", "battery", "low_battery") and not val:
+                continue
+            value = val[0] if val else None
+            if prop in ("low_battery", "reset"):
+                continue                      # 事件型属性，值恒为 0，单独用不到就跳过
+            print("[%s] 属性: %s = %s  (rssi=%d)" % (time.strftime("%H:%M:%S"), prop, value, adv.rssi))
+            if loop:
+                asyncio.run_coroutine_threadsafe(broadcast({"type": prop, "value": value, "ts": now}), loop)
+            continue
         ev = EVENTS.get(tc)
         if not ev:
             continue
-        now = time.time()
         if last_fire["event"] == ev and now - last_fire["t"] < 0.4:   # 设备会重复广播 5~7 帧
             continue
         last_fire.update(event=ev, t=now)
