@@ -212,6 +212,8 @@
     $('cnt-' + ev).textContent = counts[ev];
     const tile = $('tile-' + ev);
     tile.classList.remove('hit'); void tile.offsetWidth; tile.classList.add('hit');
+    clearTimeout(tile._hitTimer);
+    tile._hitTimer = setTimeout(() => tile.classList.remove('hit'), 620);
     $('lastV').textContent = LABEL[ev] + (gap !== null ? '  +' + gap + 'ms' : '');
     $('lastV').style.color = ev === 'single' ? 'var(--single)' : ev === 'double' ? 'var(--double)' : 'var(--long)';
     addLog(ev, gap);
