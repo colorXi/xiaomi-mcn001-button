@@ -1,0 +1,53 @@
+
+===== listen 2026-12-17 13:02:40.069832 =====
+13:02:40.569 rssi=-57 fc=0x5830 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=0 auth=2 dev=0x2387 len=12 rest=044931e43cc21808 raw=30588723044931e43cc21808
+
+===== listen 2026-12-17 13:03:09.102740 =====
+13:03:10.701 rssi=-42 fc=0x5830 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=0 auth=2 dev=0x2387 len=12 rest=044931e43cc21808 raw=30588723044931e43cc21808
+13:03:24.969 rssi=-69 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=054931e43cc21808 raw=305a8723054931e43cc21808
+13:03:40.373 rssi=-54 fc=0x5830 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=0 auth=2 dev=0x2387 len=12 rest=064931e43cc21808 raw=30588723064931e43cc21808
+13:05:43.858 rssi=-78 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=074931e43cc21808 raw=305a8723074931e43cc21808
+13:05:48.932 rssi=-71 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=084931e43cc21808 raw=305a8723084931e43cc21808
+13:05:52.603 rssi=-52 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=094931e43cc21808 raw=305a8723094931e43cc21808
+13:05:57.331 rssi=-54 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=0a4931e43cc21808 raw=305a87230a4931e43cc21808
+13:06:10.311 rssi=-59 fc=0x5830 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=0 auth=2 dev=0x2387 len=12 rest=0b4931e43cc21808 raw=305887230b4931e43cc21808
+13:06:24.717 rssi=-53 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=0c4931e43cc21808 raw=305a87230c4931e43cc21808
+13:06:28.281 rssi=-54 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=0d4931e43cc21808 raw=305a87230d4931e43cc21808
+13:06:33.703 rssi=-52 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=0e4931e43cc21808 raw=305a87230e4931e43cc21808
+13:06:37.254 rssi=-55 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=0f4931e43cc21808 raw=305a87230f4931e43cc21808
+13:06:42.680 rssi=-57 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=104931e43cc21808 raw=305a8723104931e43cc21808
+13:06:45.531 rssi=-54 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=114931e43cc21808 raw=305a8723114931e43cc21808
+13:06:51.894 rssi=-44 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=124931e43cc21808 raw=305a8723124931e43cc21808
+13:07:05.379 rssi=-44 fc=0x5830 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=0 auth=2 dev=0x2387 len=12 rest=134931e43cc21808 raw=30588723134931e43cc21808
+13:07:11.273 rssi=-53 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=144931e43cc21808 raw=305a8723144931e43cc21808
+13:07:26.430 rssi=-62 fc=0x5830 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=0 auth=2 dev=0x2387 len=12 rest=154931e43cc21808 raw=30588723154931e43cc21808
+13:07:43.630 rssi=-57 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=164931e43cc21808 raw=305a8723164931e43cc21808
+13:08:01.958 rssi=-73 fc=0x5830 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=0 auth=2 dev=0x2387 len=12 rest=174931e43cc21808 raw=30588723174931e43cc21808
+13:08:07.132 rssi=-55 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=184931e43cc21808 raw=305a8723184931e43cc21808
+13:08:21.082 rssi=-53 fc=0x5830 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=0 auth=2 dev=0x2387 len=12 rest=194931e43cc21808 raw=30588723194931e43cc21808
+13:09:10.214 rssi=-55 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=1a4931e43cc21808 raw=305a87231a4931e43cc21808
+13:09:12.948 rssi=-55 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=1b4931e43cc21808 raw=305a87231b4931e43cc21808
+13:09:14.013 rssi=-65 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=1c4931e43cc21808 raw=305a87231c4931e43cc21808
+13:09:29.132 rssi=-66 fc=0x5830 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=0 auth=2 dev=0x2387 len=12 rest=1d4931e43cc21808 raw=305887231d4931e43cc21808
+13:09:35.073 rssi=-51 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=1f4931e43cc21808 raw=305a87231f4931e43cc21808
+13:09:50.629 rssi=-54 fc=0x5830 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=0 auth=2 dev=0x2387 len=12 rest=204931e43cc21808 raw=30588723204931e43cc21808
+13:10:49.200 rssi=-48 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=214931e43cc21808 raw=305a8723214931e43cc21808
+13:11:02.217 rssi=-55 fc=0x5830 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=0 auth=2 dev=0x2387 len=12 rest=224931e43cc21808 raw=30588723224931e43cc21808
+13:14:43.676 rssi=-59 fc=0x5a30 ver=5 enc=0 obj=0 cap=1 mac=1 reg=0 sol=1 auth=2 dev=0x2387 len=12 rest=234931e43cc21808 raw=305a8723234931e43cc21808
+13:14:52.319 rssi=-57 fc=0x5958 ver=5 enc=1 obj=1 cap=0 mac=1 reg=1 sol=0 auth=2 dev=0x2387 len=22 rest=024931e43cc21864dd22ce000000e3070efc raw=58598723024931e43cc21864dd22ce000000e3070efc
+13:16:16.772 rssi=-61 fc=0x5958 ver=5 enc=1 obj=1 cap=0 mac=1 reg=1 sol=0 auth=2 dev=0x2387 len=22 rest=014931e43cc218cec658df020000917a344d raw=58598723014931e43cc218cec658df020000917a344d
+13:16:17.640 rssi=-56 fc=0x5958 ver=5 enc=1 obj=1 cap=0 mac=1 reg=1 sol=0 auth=2 dev=0x2387 len=21 rest=024931e43cc218d8bf19020000b34dd93b raw=58598723024931e43cc218d8bf19020000b34dd93b
+13:16:19.249 rssi=-57 fc=0x5910 ver=5 enc=0 obj=0 cap=0 mac=1 reg=1 sol=0 auth=2 dev=0x2387 len=11 rest=034931e43cc218 raw=10598723034931e43cc218
+13:16:21.610 rssi=-70 fc=0x5958 ver=5 enc=1 obj=1 cap=0 mac=1 reg=1 sol=0 auth=2 dev=0x2387 len=22 rest=044931e43cc218c3fc6b6c020000e2cdb347 raw=58598723044931e43cc218c3fc6b6c020000e2cdb347
+13:16:30.124 rssi=-71 fc=0x5910 ver=5 enc=0 obj=0 cap=0 mac=1 reg=1 sol=0 auth=2 dev=0x2387 len=11 rest=054931e43cc218 raw=10598723054931e43cc218
+13:16:31.670 rssi=-66 fc=0x5958 ver=5 enc=1 obj=1 cap=0 mac=1 reg=1 sol=0 auth=2 dev=0x2387 len=22 rest=064931e43cc218ae7cdb5b020000945d9e38 raw=58598723064931e43cc218ae7cdb5b020000945d9e38
+13:16:33.195 rssi=-58 fc=0x5910 ver=5 enc=0 obj=0 cap=0 mac=1 reg=1 sol=0 auth=2 dev=0x2387 len=11 rest=074931e43cc218 raw=10598723074931e43cc218
+13:16:41.808 rssi=-67 fc=0x5958 ver=5 enc=1 obj=1 cap=0 mac=1 reg=1 sol=0 auth=2 dev=0x2387 len=22 rest=084931e43cc2180cacea2b020000663d69de raw=58598723084931e43cc2180cacea2b020000663d69de
+13:16:44.773 rssi=-61 fc=0x5910 ver=5 enc=0 obj=0 cap=0 mac=1 reg=1 sol=0 auth=2 dev=0x2387 len=11 rest=094931e43cc218 raw=10598723094931e43cc218
+13:17:33.200 rssi=-51 fc=0x5958 ver=5 enc=1 obj=1 cap=0 mac=1 reg=1 sol=0 auth=2 dev=0x2387 len=22 rest=0a4931e43cc2184c8bf9d0020000d3e9ae56 raw=585987230a4931e43cc2184c8bf9d0020000d3e9ae56
+13:17:41.817 rssi=-53 fc=0x5958 ver=5 enc=1 obj=1 cap=0 mac=1 reg=1 sol=0 auth=2 dev=0x2387 len=22 rest=0c4931e43cc21841feaea9020000d49d9619 raw=585987230c4931e43cc21841feaea9020000d49d9619
+13:17:48.202 rssi=-52 fc=0x5958 ver=5 enc=1 obj=1 cap=0 mac=1 reg=1 sol=0 auth=2 dev=0x2387 len=22 rest=0e4931e43cc218d73686c20200001287ce2f raw=585987230e4931e43cc218d73686c20200001287ce2f
+13:18:18.193 rssi=-51 fc=0x5958 ver=5 enc=1 obj=1 cap=0 mac=1 reg=1 sol=0 auth=2 dev=0x2387 len=22 rest=104931e43cc218c13aa48f0200005e6026e2 raw=58598723104931e43cc218c13aa48f0200005e6026e2
+13:21:22.477 rssi=-45 fc=0x5958 ver=5 enc=1 obj=1 cap=0 mac=1 reg=1 sol=0 auth=2 dev=0x2387 len=21 rest=124931e43cc21869c8ee0200007b2d6489 raw=58598723124931e43cc21869c8ee0200007b2d6489
+13:22:20.361 rssi=-50 fc=0x5958 ver=5 enc=1 obj=1 cap=0 mac=1 reg=1 sol=0 auth=2 dev=0x2387 len=21 rest=144931e43cc218d17e6a020000a7bdf2a0 raw=58598723144931e43cc218d17e6a020000a7bdf2a0
+13:23:18.485 rssi=-52 fc=0x5958 ver=5 enc=1 obj=1 cap=0 mac=1 reg=1 sol=0 auth=2 dev=0x2387 len=22 rest=164931e43cc218e548d59b020000bd3538f1 raw=58598723164931e43cc218e548d59b020000bd3538f1
