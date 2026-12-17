@@ -153,6 +153,13 @@ AESCCM(key=bindkey16B, nonce, mac_len=4).decrypt_and_verify(ct, mic)
 极速单击模式（米家 App → 设备设置 → 操作模式）：响应快约 350ms，**只发单击**。
 `0x4c14` 是属性不是事件，设备只在被读取属性（App 打开设备页/设置页）时上报，切换时不会主动广播。
 
+### 5.4 故障排查（Windows BLE 栈的两个坑）
+
+| 现象 | 原因 | 处理 |
+|---|---|---|
+| 一次按键触发两次 | Windows 把**同一帧**广播重复投递（raw 完全相同，间隔约 1s） | bridge 按 raw（含 counter）去重，TTL 5s；另保留 0.4s 事件窗口合并不同 counter 的连发帧 |
+| 没按按钮却触发单击 | 设备“离网”通知：约 60s 后 Windows 会补一条 `rssi=-127` 的回调，**内容是重放最后一帧广告**（OutOfRangeTimeout） | bridge / decoder 丢弃 `rssi <= -120` 的广播 |
+
 ## 6. 实测记录
 
 ```
