@@ -17,6 +17,10 @@
 
 > 设备：BLE 名 `lumi.remote.mcn001`，MAC `18:C2:3C:E4:31:49`（示例），productId `9095`，dev id `0x2387`，BLE 5.0 MiBeacon v5。
 
+![button-test 测试台](docs/button-test.png)
+
+*测试台 `button-test.html`：实时显示单击 / 双击 / 长按计数、模式、电量与事件日志，支持本地模拟。*
+
 ---
 
 ## 1. 目录
@@ -32,6 +36,7 @@ logs/
   btn03_raw_capture.log     原始广播抓包（绑定前心跳 + 绑定后加密事件帧）
   btn_live_decode.log       实时解码输出样本（双击/长按/单击）
 button-test.html            按钮测试页：WS 接收 + 本地模拟，显示 单击/双击/长按/模式/电量/日志
+docs/button-test.png        测试台截图
 mi_beaconkey.example.txt    bindkey 占位文件（真实值不要提交）
 ```
 
