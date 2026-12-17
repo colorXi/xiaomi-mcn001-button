@@ -1,0 +1,11 @@
+﻿# 本地密钥与登录态：不要提交
+mi_beaconkey.txt
+*_state.pkl
+mi_session.pkl
+mi_session.json
+xiaomi_out.json
+qr_login.png
+qr_state.pkl
+mi_captcha*.png
+__pycache__/
+*.pyc
