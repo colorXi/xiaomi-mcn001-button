@@ -103,6 +103,10 @@ async def broadcast(msg: dict):
 def on_adv(dev, adv):
     if dev.address.lower() != MAC:
         return
+    # Windows BLE 栈在设备“离网”时会补发一条通知（OutOfRangeTimeout≈60s，rssi=-127），
+    # 内容是把最后一帧广告重放一遍 —— 必须丢掉，否则会在没人按的时候多触发一次。
+    if adv.rssi <= -120:
+        return
     sd = (adv.service_data or {}).get(UUID_FE95)
     if not sd:
         return
