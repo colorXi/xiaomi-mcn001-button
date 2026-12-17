@@ -88,10 +88,14 @@ python decoder/btn_bridge.py
 `btn_bridge.py` 的 WebSocket 消息：
 
 ```json
-{"type":"button","event":"single","ts":1797485648.35}
+{"type":"button","event":"single","ts":1797485648.35}   // event: single / double / long
+{"type":"mode","value":0,"ts":...}                       // 0=多功能模式 1=极速单击模式
+{"type":"battery","value":100,"ts":...}                  // 0~100
 ```
 
-`event` ∈ `single` / `double` / `long`。同一事件设备会重复广播 5~7 帧，桥接里做了 0.4s 去重。
+- 同一事件设备会重复广播 5~7 帧，桥接里做了 0.4s 去重。
+- 任意 WebSocket 客户端发送文本 `test` → 桥会广播一次 `single`（无硬件时测页面用）。
+- 配套测试页 `button-test.html`：接收上述消息，显示单击/双击/长按计数、模式、电量、事件日志。
 
 ## 5. 协议笔记（XMWXKG01LM · MiBeacon v5）
 
