@@ -31,6 +31,7 @@ tools/
 logs/
   btn03_raw_capture.log     原始广播抓包（绑定前心跳 + 绑定后加密事件帧）
   btn_live_decode.log       实时解码输出样本（双击/长按/单击）
+button-test.html            按钮测试页：WS 接收 + 本地模拟，显示 单击/双击/长按/模式/电量/日志
 mi_beaconkey.example.txt    bindkey 占位文件（真实值不要提交）
 ```
 
