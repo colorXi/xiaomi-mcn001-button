@@ -36,7 +36,9 @@ logs/
   btn03_raw_capture.log     原始广播抓包（绑定前心跳 + 绑定后加密事件帧）
   btn_live_decode.log       实时解码输出样本（双击/长按/单击）
 button-test.html            按钮测试页：WS 接收 + 本地模拟，显示 单击/双击/长按/模式/电量/日志
+btn-test.apk                安卓 APK：按钮测试台（内嵌 button-test.html + 本机 BLE 扫描解密）
 docs/button-test.png        测试台截图
+docs/btn-test-apk.png       安卓按钮测试台截图
 mi_beaconkey.example.txt    bindkey 占位文件（真实值不要提交）
 ```
 
@@ -102,6 +104,25 @@ python decoder/btn_bridge.py
 - 同一事件设备会重复广播 5~7 帧，桥接里做了 0.4s 去重。
 - 任意 WebSocket 客户端发送文本 `test` → 桥会广播一次 `single`（无硬件时测页面用）。
 - 配套测试页 `button-test.html`：接收上述消息，显示单击/双击/长按计数、模式、电量、事件日志。
+
+### 4.1 安卓 APK：按钮测试台
+
+**`btn-test.apk`**（281 KB，包名 `cn.colorxi.btntest`，桌面名「按钮测试台」）
+
+不用电脑、不用网关：手机自己扫 BLE 广播 → AES-CCM 解密 → 直接喂给页面。
+
+- 全屏 WebView 加载内嵌的 `button-test.html`（去掉了 WebSocket 桥，改由原生调用
+  `window.__btMsg({type:'button'|'mode'|'battery', ...})`）
+- 本机 `BluetoothLeScanner` 被动扫描（`SCAN_MODE_LOW_LATENCY`，过滤按钮 MAC）→ 0xFE95 Service Data
+  → AES-CCM 解密（纯 Java 手写 `Ccm.java`，与 `decoder/btn_full_decode.py` 同算法）
+- 单击 `0x4e0c` / 双击 `0x4e0d` / 长按 `0x4e0e`、模式 `0x4c14`、电量 `0x4803` 都会显示到页面上
+- 首次启动需授予「附近的设备 / 蓝牙」权限（Android 12+：`BLUETOOTH_SCAN` + `BLUETOOTH_CONNECT`，旧版为定位权限）
+- 防重复：同一 raw 帧 5s 去重 + 同事件 0.4s 防抖；屏幕常亮 + 沉浸式全屏；每 10 分钟自动重启一次扫描
+- bindkey 为编译进 APK 的常量（设备级）：换设备/重新绑定后需改 `MainActivity.KEY` 重新打包
+
+![btn-test apk](docs/btn-test-apk.png)
+
+*安卓端实测：蓝牙已连接 · 监听中，单击计数 +1。*
 
 ## 5. 协议笔记（XMWXKG01LM · MiBeacon v5）
 
