@@ -37,6 +37,7 @@ logs/
   btn_live_decode.log       实时解码输出样本（双击/长按/单击）
 button-test.html            按钮测试页：WS 接收 + 本地模拟，显示 单击/双击/长按/模式/电量/日志
 btn-test.apk                安卓 APK：按钮测试台（内嵌 button-test.html + 本机 BLE 扫描解密）
+android/                    APK 源码：AndroidManifest.xml / src（MainActivity、Ccm）/ assets / build.ps1
 docs/button-test.png        测试台截图
 docs/btn-test-apk.png       安卓按钮测试台截图
 mi_beaconkey.example.txt    bindkey 占位文件（真实值不要提交）
@@ -119,6 +120,7 @@ python decoder/btn_bridge.py
 - 首次启动需授予「附近的设备 / 蓝牙」权限（Android 12+：`BLUETOOTH_SCAN` + `BLUETOOTH_CONNECT`，旧版为定位权限）
 - 防重复：同一 raw 帧 5s 去重 + 同事件 0.4s 防抖；屏幕常亮 + 沉浸式全屏；每 10 分钟自动重启一次扫描
 - bindkey 为编译进 APK 的常量（设备级）：换设备/重新绑定后需改 `MainActivity.KEY` 重新打包
+- **源码在 `android/`**（`AndroidManifest.xml` + `src/.../MainActivity.java`、`Ccm.java` + `assets/` + `build.ps1`，无 Gradle），详见 [android/README.md](android/README.md)
 
 ![btn-test apk](docs/btn-test-apk.png)
 
